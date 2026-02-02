@@ -1,0 +1,99 @@
+:root {
+  --bg: #0b0f14;
+  --panel: #0f1620;
+  --text: #e6edf3;
+  --muted: #9aa7b2;
+  --border: #223040;
+  --link: #7dd3fc;
+  --code: #0b1220;
+}
+
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.app {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  height: 100%;
+}
+
+.sidebar {
+  border-right: 1px solid var(--border);
+  background: linear-gradient(180deg, #0b0f14, #0b0f14);
+  padding: 16px;
+  overflow: auto;
+}
+
+.sidebarHeader .brand { font-weight: 700; font-size: 16px; }
+.sidebarHeader .hint { color: var(--muted); font-size: 12px; margin-top: 6px; }
+
+.nav { margin-top: 14px; display: flex; flex-direction: column; gap: 6px; }
+.navItem {
+  padding: 10px 10px;
+  border-radius: 10px;
+  color: var(--text);
+  text-decoration: none;
+  border: 1px solid transparent;
+}
+.navItem:hover { background: rgba(255,255,255,0.03); border-color: rgba(255,255,255,0.04); }
+.navItem.active { background: rgba(125, 211, 252, 0.08); border-color: rgba(125, 211, 252, 0.25); }
+
+.main {
+  padding: 28px 32px;
+  overflow: auto;
+}
+
+.toc {
+  border-left: 1px solid var(--border);
+  padding: 18px 16px;
+  overflow: auto;
+  background: rgba(255,255,255,0.01);
+}
+.tocTitle { color: var(--muted); font-size: 12px; letter-spacing: 0.02em; margin-bottom: 10px; }
+.tocList { display: flex; flex-direction: column; gap: 8px; }
+.tocItem {
+  color: var(--text);
+  text-decoration: none;
+  font-size: 13px;
+  opacity: 0.9;
+}
+.tocItemSub { padding-left: 12px; opacity: 0.75; }
+.tocItem:hover { color: var(--link); }
+
+.docContent h1 { font-size: 34px; margin: 0 0 10px; }
+.docContent h2 { margin-top: 28px; border-top: 1px solid var(--border); padding-top: 18px; }
+.docContent h3 { margin-top: 18px; }
+.docContent p, .docContent li { line-height: 1.7; color: rgba(230,237,243,0.92); }
+.docContent a { color: var(--link); }
+
+.docContent code {
+  background: rgba(255,255,255,0.06);
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+.docContent pre {
+  background: var(--code);
+  border: 1px solid var(--border);
+  padding: 14px;
+  border-radius: 12px;
+  overflow: auto;
+}
+.docContent pre code { background: transparent; padding: 0; }
+
+.docContent table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 14px 0;
+}
+.docContent th, .docContent td {
+  border: 1px solid var(--border);
+  padding: 10px;
+  text-align: left;
+}
+.docContent th { background: rgba(255,255,255,0.03); }
