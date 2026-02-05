@@ -1,24 +1,80 @@
 # Integration Overview
 
-This is the minimal production-grade integration for a client app.
+This document provides a high-level overview of how to integrate the PFM (Personal Finance Management) experience into your application.
 
-## What you build
+## Quick Start
 
-### Backend (server-only): `POST /api/pfm/session`
-- Receives `userId`, `contactNumber` (and optional identifiers)
-- Calls platform with **API key**
-- Returns `embedUrl` (optionally a `sessionToken`)
+### Backend : `POST /api/journey/initiate`
 
-### Frontend (client)
-- Calls your backend endpoint
-- Renders the iframe using `embedUrl`
+**Request:**
+```json
+{
+  "phoneNumber": "+91XXXXXXXXXX",
+  "templateTypes": ["KYC", "LOAN_APPLICATION"],
+  "borrowerId": "CUST_12345"
+}
+```
 
-## Why API key stays on backend
-Never expose secrets in frontend. Keep API key server-side only.
+**Response:**
+```json
+{
+  "redirectUrl": "https://platform.example.com/journey?token=xyz123",
+  "sessionToken": "sess_abc123xyz",
+  "expiresIn": 3600
+}
+```
 
-## End-to-end flow
-1. Your app → Backend `POST /api/pfm/session`
-2. Backend → Platform `POST /api/platform/sessions`
-3. Platform → Backend returns `embedUrl`
-4. Backend → Frontend returns `embedUrl`
-5. Frontend loads iframe
+---
+
+## Architecture
+
+```
+User 
+  ↓ 
+Frontend
+  ↓
+Your Backend
+  ↓
+PFM Platform
+  ↓
+iframe (redirectUrl)
+```
+
+### What You Build
+
+**Backend:**
+- Receive `phoneNumber`, `templateTypes`, identifiers
+- Call PFM platform with API key
+- Return `redirectUrl` to frontend
+
+**Frontend:**
+- Call your backend endpoint
+- Render `<iframe src={redirectUrl}>`
+- Handle completion/exit events
+
+---
+
+## Key Responsibilities
+
+| Component | Does | Doesn't Do |
+|-----------|------|-----------|
+| **Backend** | Authenticate with platform, create session, return URL | Expose API keys |
+| **Frontend** | Render iframe, trigger session creation | Call platform APIs, store secrets |
+
+---
+
+## Security
+
+- ✅ API keys server-side only
+- ✅ iframe domain whitelisting
+- ✅ Session lifecycle managed by platform
+- ✅ No sensitive data on frontend
+
+---
+
+## Environment Support
+
+Environment|Purpose 
+|--------|---------|
+| TEST | Sandbox testing |
+| LIVE | Production |
